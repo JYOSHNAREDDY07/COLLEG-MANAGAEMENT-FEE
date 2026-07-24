@@ -1,0 +1,99 @@
+import java.util.Scanner;
+
+public class CollegeFeeSystem {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        // STEP 1: User Inputs College Name First
+        System.out.println("======= COLLEGE SETUP SYSTEM =======");
+        System.out.print("Enter your College Name: ");
+        String collegeName = scanner.nextLine().toUpperCase();
+
+        // Department Selection
+        String[] departments = {"CSE (Computer Science & Engineering)", "ECE", "EEE", "Civil"};
+        System.out.println("\nSELECT YOUR DEPARTMENT:");
+        for (int i = 0; i < departments.length; i++) {
+            System.out.println((i + 1) + ". " + departments[i]);
+        }
+        
+        System.out.print("Enter department number (1-4): ");
+        int deptChoice = scanner.nextInt();
+        String selectedDept = departments[deptChoice - 1];
+
+        // Core Course & Fee Lists based on Department Choice
+        String[] courses;
+        int[] baseTuitionFees;
+
+        // Customise courses if CSE is chosen, otherwise fallback to standard department courses
+        if (deptChoice == 1) {
+            courses = new String[]{"AI (Artificial Intelligence)", "ML (Machine Learning)", "DS (Data Science)"};
+            baseTuitionFees = new int[]{98000, 95000, 92000};
+        } else if (deptChoice == 2) {
+            courses = new String[]{"Communication Systems", "Embedded Systems"};
+            baseTuitionFees = new int[]{90000, 88000};
+        } else if (deptChoice == 3) {
+            courses = new String[]{"Power Systems", "Control Automation"};
+            baseTuitionFees = new int[]{87000, 85000};
+        } else {
+            courses = new String[]{"Structural Engineering", "Transportation Engineering"};
+            baseTuitionFees = new int[]{84000, 82000};
+        }
+
+        // Additional Fees Configuration
+        int registrationFee = 2500;
+        int libraryFee = 3000;
+        int labEquipmentFee = 4500;
+        int additionalFeeTotal = registrationFee + libraryFee + labEquipmentFee;
+
+        // STEP 2: Print Generated Course and Price Options
+        System.out.println("\n==================================================");
+        System.out.println("          " + collegeName);
+        System.out.println("==================================================");
+        System.out.println("DEPARTMENT: " + selectedDept);
+        System.out.println("\nAVAILABLE COURSES & ANNUAL BASE TUITION FEES:");
+        for (int i = 0; i < courses.length; i++) {
+            System.out.printf("%d. %-35s - Rs. %d\n", (i + 1), courses[i], baseTuitionFees[i]);
+        }
+        System.out.println("--------------------------------------------------");
+        System.out.println("ADDITIONAL MANDATORY CHARGES (Applied to all courses):");
+        System.out.println("* Admission & Registration Fee : Rs. " + registrationFee);
+        System.out.println("* Central Library Access Fee   : Rs. " + libraryFee);
+        System.out.println("* Advanced Lab Equipment Fee  : Rs. " + labEquipmentFee);
+        System.out.println("==================================================\n");
+
+        // STEP 3: User Picks a Course
+        int courseChoice = 0;
+        while (true) {
+            System.out.print("Enter course number (1-" + courses.length + ") to select for admission: ");
+            courseChoice = scanner.nextInt();
+            if (courseChoice >= 1 && courseChoice <= courses.length) {
+                break;
+            } else {
+                System.out.println("Invalid selection! Please choose a number between 1 and " + courses.length + ".\n");
+            }
+        }
+
+        // Calculations
+        String selectedCourse = courses[courseChoice - 1];
+        int finalBaseFee = baseTuitionFees[courseChoice - 1];
+        int finalGrandTotal = finalBaseFee + additionalFeeTotal;
+
+        // STEP 4: Print Taxes / Additional Fees, Amount, and Thank You Message
+        System.out.println("\n==================================================");
+        System.out.println("             OFFICIAL FEE BREAKDOWN RECEIPT       ");
+        System.out.println("==================================================");
+        System.out.println("College Name    : " + collegeName);
+        System.out.println("Department      : " + selectedDept);
+        System.out.println("Enrolled Course : " + selectedCourse);
+        System.out.println("--------------------------------------------------");
+        System.out.printf("%-35s : Rs. %d\n", "Annual Base Tuition Fee", finalBaseFee);
+        System.out.printf("%-35s : Rs. %d\n", "Additional Mandatory Fees", additionalFeeTotal);
+        System.out.println("--------------------------------------------------");
+        System.out.printf("%-35s : Rs. %d\n", "TOTAL ANNUALLY PAYABLE AMOUNT", finalGrandTotal);
+        System.out.println("==================================================");
+        System.out.println("Thank You for Choosing Our Institution! Wish You Best of Luck!");
+        System.out.println("==================================================\n");
+
+        scanner.close();
+    }
+}
